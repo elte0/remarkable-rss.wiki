@@ -101,3 +101,23 @@
 * User doesn't exist
   * **Status:** `404`
   * **Body:** `{success: false}`
+
+## /logout
+### POST
+
+**Description:** Logout user.
+
+**Endpoint:** `POST /api/user/logout`
+
+**Authorization:** None
+
+**Params:** None
+
+**Body:** None
+
+**Returns:**
+
+* Success
+  * **Status:** `200`
+  * **Cookie:** `{token: "deleted", expires: Date(0)}`
+  * **Body:** `{success: true}`
