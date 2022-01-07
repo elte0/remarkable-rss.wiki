@@ -1,5 +1,5 @@
 # /api/user
-## post
+## POST
 
 **Description:** Create a new user
 
@@ -21,15 +21,16 @@
 
 * Success
   * **Status:** `201`
-  * **Body:** `{token: string}`
+  * **Cookie:** `{token: string}`
+  * **Body:** `{success: true}`
 * Bad Request
   * **Status:** `400`
-  * **Body:** None
+  * **Body:** `{success: false}`
 * User already exists
   * **Status:** `409`
-  * **Body:** None
+  * **Body:** `{success: true}`
 
-## get
+## GET
 
 **Description:** Get current user
 
@@ -47,18 +48,53 @@
   * **Status:** `200`
   * **Body:**
 
-          {
-            username: string // "janedoe"
-            hasDeviceToken: boolean
-            feeds: {
-              title: string,
-              url: string,
-            }[]
-          }
+        {
+            success: true,
+            user: {
+                username: string // "janedoe"
+                hasDeviceToken: boolean
+                feeds: {
+                    title: string,
+                    url: string,
+                }[]
+            }
+        }
 
 * Unauthorized
   * **Status:** `401`
-  * **Body:** None
+  * **Body:** `{success: false}`
 * User doesn't exist
   * **Status:** `404`
-  * **Body:** None
+  * **Body:** `{success: false}`
+
+## /login
+### POST
+
+**Description:** Login an existing user.
+
+**Endpoint:** `POST /api/user/login`
+
+**Authorization:** None
+
+**Params:** None
+
+**Body:**
+```js
+{
+  username: string // "janedoe"
+  password: string // "mypassword"
+} 
+```
+
+**Returns:**
+
+* Success
+  * **Status:** `200`
+  * **Cookie:** `{token: string}`
+  * **Body:** `{success: true}`
+* Bad Request
+  * **Status:** `400`
+  * **Body:** `{success: false}`
+* User doesn't exist
+  * **Status:** `404`
+  * **Body:** `{success: false}`
