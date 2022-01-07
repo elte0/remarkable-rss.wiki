@@ -95,6 +95,9 @@
 * Bad Request
   * **Status:** `400`
   * **Body:** `{success: false}`
+* Wrong password
+  * **Status:** `401`
+  * **Body:** `{success: false}`
 * User doesn't exist
   * **Status:** `404`
   * **Body:** `{success: false}`
