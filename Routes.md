@@ -130,6 +130,7 @@
 - Receives a reMarkable one-time code
 - Requests a device token from the reMarkable Cloud
 - Saves the device token to the database
+- Creates a directory in the reMarkable Cloud `remarkable-rss`
 
 **Endpoint:** `POST /api/user/device_token`
 
