@@ -240,3 +240,7 @@
 * Unauthorized
   * **Status:** `401`
   * **Body:** `{success: false}`
+* Feed does not exist
+  * **Status:** `404`
+  * **Body:** `{success: false}`
+  
