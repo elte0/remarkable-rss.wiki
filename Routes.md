@@ -157,3 +157,86 @@
 * Server Error (e.g. communication with rM cloud failed)
   * **Status:** `500`
   * **Body:** `{success: false}`
+
+## /feed
+
+### POST
+
+**Description:** Create a new feed
+
+**Endpoint:** `POST /api/user/feed`
+
+**Authorization:** Bearer Token
+
+**Params:** None
+
+**Body:**
+```js
+{
+  url: string // "https://www.spiegel.de/politik/index.rss"
+}
+```
+
+**Returns:**
+
+* Success
+  * **Status:** `201`
+  * **Body:** `{success: true}`
+* Bad Request
+  * **Status:** `400`
+  * **Body:** `{success: false}`
+* Feed already exists
+  * **Status:** `409`
+  * **Body:** `{success: true}`
+
+### GET
+
+**Description:** Get current user's feeds.
+**Endpoint:** `GET /api/user/feed`
+
+**Authorization:** Bearer Token
+
+**Params:** None
+
+**Body:** None
+
+**Returns:**
+
+* Success
+  * **Status:** `200`
+  * **Body:** 
+
+        {
+          "success": true,
+          "feeds": [
+            {
+              "url": "https://www.spiegel.de/politik/index.rss",
+              "title": "DER SPIEGEL - Politik",
+            },
+            ...
+          ]
+        }
+
+* Unauthorized
+  * **Status:** `401`
+  * **Body:** `{success: false}`
+
+### DELETE
+
+**Description:** Deletes a single feed.
+**Endpoint:** `DELETE /api/user/feed/:id`
+
+**Authorization:** Bearer Token
+
+**Params:** None
+
+**Body:** None
+
+**Returns:**
+
+* Success
+  * **Status:** `200`
+  * **Body:** `{"success": true}`
+* Unauthorized
+  * **Status:** `401`
+  * **Body:** `{success: false}`
